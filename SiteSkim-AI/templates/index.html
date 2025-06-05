@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteSkimAI - Extract Content from Any Website</title>
+    
+    <!-- Meta tags -->
+    <meta name="description" content="SiteSkimAI helps you extract and process content from any website, converting it to Markdown, JSON, or CSV formats.">
+    <meta name="keywords" content="web scraping, content extraction, website crawler, markdown, JSON, CSV">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='img/siteskimlogo.svg') }}" type="image/svg+xml">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="{{ url_for('static', filename='img/SiteSkimAIlogo-cropped.png') }}" alt="SiteSkimAI Logo">
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://toms-tools.com/" target="_blank">TomsTools <i class="fas fa-external-link-alt fa-xs"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Extract content from any website.</h1>
+            <p>Send directly to ChatGPT or Claude.</p>
+            
+            <!-- Instructions Box (Moved here) -->
+            <div class="instructions-box">
+                <p>1. Enter a website URL below</p>
+                <p>2. Choose options (optional) to customize extraction</p>
+                <p>3. Click "Extract Your Data" to begin</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <section class="content-section">
+        <div class="container">
+            <!-- URL Input Form -->
+            <form id="urlForm" class="url-input-form">
+                <div class="url-input-container">
+                    <div class="url-input-group">
+                        <input type="url" id="urlInput" class="url-input" placeholder="https://example.com/" required>
+                        <div id="urlValidation" class="url-validation">URL is valid <i class="fas fa-check-circle"></i></div>
+                        <button type="submit" id="extractButton" class="extract-button">Extract Your Data</button>
+                    </div>
+                </div>
+                
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message"></div>
+                
+                <!-- Options Panel -->
+                <div class="options-panel">
+                    <div class="options-header">
+                        <button type="button" id="optionsToggle" class="options-toggle">
+                            Show Options <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="optionsContent" class="options-content" style="display: none;">
+                        <!-- Format Options -->
+                        <div class="option-section">
+                            <h4>Output Format</h4>
+                            <div class="option-list">
+                                <div class="option-item">
+                                    <input type="radio" id="formatMarkdown" name="format" value="markdown" checked>
+                                    <label for="formatMarkdown">Markdown</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="formatJSON" name="format" value="json">
+                                    <label for="formatJSON">JSON</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" id="formatCSV" name="format" value="csv">
+                                    <label for="formatCSV">CSV</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Elements to Include -->
+                        <div class="option-section">
+                            <h4>Elements to Include</h4>
+                            <div class="option-list">
+                                <div class="option-item">
+                                    <input type="checkbox" id="includeText" name="elements" value="text" checked>
+                                    <label for="includeText">Text</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="includeHeaders" name="elements" value="headers" checked>
+                                    <label for="includeHeaders">Headers</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="includeImages" name="elements" value="images">
+                                    <label for="includeImages">Images</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Advanced Options -->
+                        <div class="option-section">
+                            <h4>Advanced Options</h4>
+                            <div class="option-list">
+                                <div class="option-item">
+                                    <input type="checkbox" id="followLinks" name="advanced" value="followLinks">
+                                    <label for="followLinks">Follow Links</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="cleanFormatting" name="advanced" value="cleanFormatting" checked>
+                                    <label for="cleanFormatting">Clean Formatting</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" id="extractMetadata" name="advanced" value="extractMetadata">
+                                    <label for="extractMetadata">Extract Metadata</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Progress Tracker -->
+    <div class="container">
+        <div id="progressTracker" class="progress-tracker">
+            <div class="progress-header">
+                <div class="progress-title">Extraction Progress</div>
+                <div id="pagesCounter" class="pages-counter">0 / 0 pages</div>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="progressStatus" class="progress-status">Preparing extraction...</div>
+        </div>
+    </div>
+    
+    <!-- Results Card -->
+    <div class="container">
+        <div id="resultsCard" class="results-card">
+            <div class="results-header">
+                <div class="results-title">Extracted Content</div>
+                <div class="results-actions">
+                    <button id="copyButton" class="action-button">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <button id="downloadButton" class="action-button download">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button id="sendToAIButton" class="action-button ai">
+                        <i class="fas fa-robot"></i> Send to AI
+                    </button>
+                </div>
+            </div>
+            <div id="resultsContent" class="results-content">
+                <!-- Results will be displayed here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Example Cards Section -->
+    <section class="examples-section">
+        <div class="container">
+            <h2 class="section-title">Try It With These Examples</h2>
+            
+            <div class="example-cards">
+                <!-- Example Card 1 -->
+                <div class="example-card">
+                    <div class="example-card-header">
+                        <h3 class="example-card-title">News Article</h3>
+                    </div>
+                    <div class="example-card-content">
+                        <div class="example-url">https://www.bbc.com/news/world</div>
+                        <button class="try-example-button" data-url="https://www.bbc.com/news/world">Try This Example</button>
+                    </div>
+                </div>
+                
+                <!-- Example Card 2 -->
+                <div class="example-card">
+                    <div class="example-card-header">
+                        <h3 class="example-card-title">Documentation</h3>
+                    </div>
+                    <div class="example-card-content">
+                        <div class="example-url">https://docs.python.org/3/tutorial/</div>
+                        <button class="try-example-button" data-url="https://docs.python.org/3/tutorial/">Try This Example</button>
+                    </div>
+                </div>
+                
+                <!-- Example Card 3 -->
+                <div class="example-card">
+                    <div class="example-card-header">
+                        <h3 class="example-card-title">Blog Post</h3>
+                    </div>
+                    <div class="example-card-content">
+                        <div class="example-url">https://github.blog/</div>
+                        <button class="try-example-button" data-url="https://github.blog/">Try This Example</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="{{ url_for('static', filename='img/SiteSkimAIlogo-cropped.png') }}" alt="SiteSkimAI Logo">
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Contact</a>
+                </div>
+                
+                <div class="footer-copyright">
+                    Made with ❤️ in Milwaukee.
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/pagination-detector.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/enhanced-crawler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
