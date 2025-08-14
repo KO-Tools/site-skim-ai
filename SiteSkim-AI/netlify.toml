@@ -1,0 +1,21 @@
+# Netlify configuration
+# Frontend: static site in /frontend
+# Backend: external service URL provided via environment variable BACKEND_URL
+
+[build]
+  publish = "frontend"
+
+# Redirect API requests to external backend (Flask app)
+# Set BACKEND_URL in Netlify site env vars (e.g., https://your-backend.example.com/api)
+# We'll mount our Flask routes under /api via this redirect
+[[redirects]]
+  from = "/api/*"
+  to = "${BACKEND_URL}/:splat"
+  status = 200
+  force = true
+
+# SPA-style fallback (optional if you add more pages later)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
