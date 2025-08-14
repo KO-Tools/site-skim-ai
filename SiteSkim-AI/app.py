@@ -10,6 +10,13 @@ logging.basicConfig(level=logging.DEBUG)
 app = Flask(__name__)
 app.secret_key = os.environ.get("SESSION_SECRET", "siteskimai-dev-secret")
 
+# Enable CORS (useful for local development or non-proxied requests)
+try:
+    from flask_cors import CORS
+    CORS(app, resources={r"/*": {"origins": "*"}})
+except Exception:
+    pass
+
 # Handle proxy pass to ensure proper URLs
 from werkzeug.middleware.proxy_fix import ProxyFix
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
@@ -19,6 +26,11 @@ extraction_tasks = {}
 
 # Import crawler module
 from crawler import extract_content, get_extraction_progress
+
+@app.route('/health')
+def health():
+    return jsonify({"status": "ok"}), 200
+
 
 @app.route('/')
 def index():

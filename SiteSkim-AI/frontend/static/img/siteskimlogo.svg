@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" width="500" height="150">
+  <!-- Eye outline -->
+  <path d="M180,75 C180,45 220,25 250,25 C280,25 320,45 320,75 C320,105 280,125 250,125 C220,125 180,105 180,75 Z" fill="none" stroke="#1a2f5a" stroke-width="12"/>
+  
+  <!-- Eye inner circle -->
+  <circle cx="250" cy="75" r="25" fill="#8ecdf9"/>
+  
+  <!-- Pupil -->
+  <circle cx="240" cy="75" r="10" fill="#1a2f5a"/>
+  
+  <!-- Circuit patterns -->
+  <line x1="190" y1="75" x2="170" y2="95" stroke="#1a2f5a" stroke-width="6"/>
+  <circle cx="170" cy="95" r="5" fill="#1a2f5a"/>
+  
+  <line x1="190" y1="75" x2="170" y2="55" stroke="#1a2f5a" stroke-width="6"/>
+  <circle cx="170" cy="55" r="5" fill="#1a2f5a"/>
+  
+  <line x1="170" y1="95" x2="150" y2="95" stroke="#1a2f5a" stroke-width="6"/>
+  <circle cx="150" cy="95" r="5" fill="#1a2f5a"/>
+
+  <!-- Text -->
+  <text x="340" y="90" font-family="'Inter', 'Roboto', sans-serif" font-size="40" font-weight="500" fill="#1a2f5a">SiteSkim</text>
+  <text x="485" y="90" font-family="'Inter', 'Roboto', sans-serif" font-size="40" font-weight="500" fill="#8ecdf9">AI</text>
+
+  <!-- Glow effect -->
+  <circle cx="250" cy="75" r="40" fill="url(#glow)" opacity="0.5"/>
+  
+  <!-- Gradient for glow -->
+  <defs>
+    <radialGradient id="glow" cx="250" cy="75" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8ecdf9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8ecdf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>

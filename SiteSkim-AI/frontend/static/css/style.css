@@ -1,0 +1,669 @@
+/* SiteSkimAI CSS */
+
+/* Variables */
+:root {
+  --primary: #2196F3;
+  --secondary: #757575;
+  --background: #f8f9fa;
+  --text: #212121;
+  --accent: #4CAF50;
+  --light-gray: #f1f3f5;
+  --border: #e0e0e0;
+  --dark-blue: #1a2f5a;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+}
+
+/* Base styles */
+body {
+  font-family: 'Inter', 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background-color: var(--background);
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 0 16px;
+}
+
+/* Navbar */
+.navbar {
+  background-color: white;
+  box-shadow: var(--box-shadow);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  height: 75%; /* Reduced navbar height by 25% */
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand img {
+  max-height: 75px; /* Reduced from 100px by 25% */
+  width: auto;
+  margin-right: 12px;
+}
+
+.navbar-brand .site-name {
+  color: var(--dark-blue);
+  font-size: 0.91rem;
+  font-weight: 400;
+}
+
+.navbar-nav .nav-link {
+  color: var(--secondary);
+  font-weight: 400;
+  padding: 8px 16px;
+  transition: var(--transition);
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary);
+}
+
+/* Hero section */
+.hero {
+  padding: 64px 0 32px;
+  text-align: center;
+  background-color: white;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+  color: var(--secondary);
+}
+
+/* Main content */
+.content-section {
+  padding: 48px 0;
+  background-color: white;
+}
+
+/* URL Input Form */
+.url-input-form {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: var(--box-shadow);
+}
+
+/* Instructions Box */
+.instructions-box {
+  max-width: 800px;
+  margin: 25px auto 0;
+  padding: 18px;
+  background-color: white;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+}
+
+.instructions-box p {
+  margin: 8px 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.url-input-group {
+  display: flex;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.url-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px 0 0 4px;
+  font-size: 1rem;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+/* Options panel header */
+.options-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* URL input container and group */
+.url-input-container {
+  width: 100%;
+}
+
+.url-input-group {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+
+/* URL validation indicator */
+.url-validation {
+  background-color: #e7f7e7;
+  color: #4CAF50;
+  padding: 0 10px;
+  border-radius: 0;
+  font-size: 14px;
+  display: none; /* Hidden by default */
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  border-top: 1px solid var(--border);
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  box-sizing: border-box;
+}
+
+.url-validation i {
+  margin-left: 5px;
+}
+
+/* Update URL input to accommodate validation */
+.url-input {
+  border-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin: 0;
+  border-bottom: none;
+}
+
+/* Update extract button to work with validation */
+.extract-button {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-bottom: none;
+}
+
+/* Ensure the entire input group has the same focus style */
+.url-input:focus ~ .url-validation {
+  border-top-color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+.extract-button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 0 4px 4px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.extract-button:hover {
+  background-color: #1976D2;
+}
+
+.extract-button:disabled {
+  background-color: var(--secondary);
+  cursor: not-allowed;
+}
+
+/* Options Panel */
+.options-panel {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.options-toggle {
+  background-color: #f8f9fa;
+  border: none;
+  width: 100%;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.options-toggle:hover {
+  background-color: #e9ecef;
+}
+
+.options-content {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.option-section {
+  margin-bottom: 24px;
+}
+
+.option-section:last-child {
+  margin-bottom: 0;
+}
+
+.option-section h4 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.option-item {
+  display: flex;
+  align-items: center;
+  margin-right: 24px;
+}
+
+.option-item input {
+  margin-right: 8px;
+}
+
+/* Progress Tracker */
+.progress-tracker {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 24px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+  display: none;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.progress-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.pages-counter {
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.progress-bar-container {
+  height: 8px;
+  background-color: var(--light-gray);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--primary);
+  width: 0;
+  transition: width 0.3s ease;
+}
+
+.progress-status {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  text-align: center;
+}
+
+/* Results Card */
+.results-card {
+  max-width: 800px;
+  margin: 32px auto;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  display: none;
+}
+
+.results-header {
+  padding: 16px 24px;
+  background-color: var(--light-gray);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.results-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.action-button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.action-button:hover {
+  background-color: #1976D2;
+}
+
+.action-button.download {
+  background-color: var(--accent);
+}
+
+.action-button.download:hover {
+  background-color: #388E3C;
+}
+
+.action-button.ai {
+  background-color: #9C27B0;
+}
+
+.action-button.ai:hover {
+  background-color: #7B1FA2;
+}
+
+.results-content {
+  padding: 24px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.results-content pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Example Cards */
+.examples-section {
+  padding: 48px 0;
+  background-color: white;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.example-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.example-card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.example-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+.example-card-header {
+  padding: 16px;
+  background-color: var(--primary);
+  color: white;
+}
+
+.example-card-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.example-card-content {
+  padding: 16px;
+}
+
+.example-url {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+
+.try-example-button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  width: 100%;
+  transition: var(--transition);
+}
+
+.try-example-button:hover {
+  background-color: #1976D2;
+}
+
+/* Error message */
+.error-message {
+  color: #d32f2f;
+  background-color: #ffebee;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-top: 16px;
+  display: none;
+}
+
+/* Footer */
+.footer {
+  padding: 32px 0;
+  background-color: white;
+  color: var(--secondary);
+  border-top: 1px solid var(--border);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+}
+
+.footer-logo img {
+  height: 64px; /* Reduced from 85px by ~25% */
+  width: auto;
+  margin-right: 8px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-link {
+  color: var(--secondary);
+  transition: var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.footer-copyright {
+  width: 100%;
+  text-align: center;
+  margin-top: 24px;
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .hero p {
+    font-size: 1rem;
+  }
+  
+  .url-input-group {
+    flex-direction: column;
+  }
+  
+  .url-input {
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  
+  .extract-button {
+    border-radius: 4px;
+    width: 100%;
+  }
+  
+  .option-list {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .results-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .results-actions {
+    flex-wrap: wrap;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .footer-links {
+    margin-top: 16px;
+  }
+}
+
+/* Dark Mode - Disabled for light theme */
+@media (prefers-color-scheme: dark) {
+  /* Override dark mode to keep light theme */
+  :root {
+    --background: #f8f9fa;
+    --text: #212121;
+    --light-gray: #f1f3f5;
+    --border: #e0e0e0;
+  }
+  
+  .navbar, .footer {
+    background-color: white;
+  }
+  
+  .url-input-form, .results-card, .progress-tracker, .example-card {
+    background-color: white;
+  }
+  
+  .url-input {
+    background-color: white;
+    color: var(--text);
+    border-color: var(--border);
+  }
+  
+  .options-toggle {
+    background-color: var(--light-gray);
+    color: var(--text);
+  }
+  
+  .results-header {
+    background-color: var(--light-gray);
+  }
+  
+  .examples-section {
+    background-color: white;
+  }
+}
